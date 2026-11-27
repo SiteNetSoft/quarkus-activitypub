@@ -90,3 +90,16 @@ The response is the id of the `Create` activity. The text is HTML-escaped and wr
   so fetches are signed.
 * *Posts do not arrive at all*: the scheduler must run (`quarkus.scheduler.enabled` not `false`), and the post must be
   addressed to the followers collection (the sample does `to` Public, `cc` followers).
+
+== Record of runs
+
+[cols="1,1,3"]
+|===
+|Date |Mastodon server |Result
+
+|2026-11-26 |mastodon.social |Passed, run through the `quarkus-social` sample (its live check, which uses this
+extension for ActivityPub) as a packaged JVM application behind an ngrok tunnel. WebFinger and the actor resolved from
+Mastodon's search; the `Follow` was accepted (Mastodon counted the follower); a public post and an article arrived in
+the follower's home timeline, and their `Delete` removed them. Not confirmed: a public reply posted on Mastodon was not
+delivered to the sample's inbox within 15 minutes, so the inbound reply path is unverified against a real server.
+|===
